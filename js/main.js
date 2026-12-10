@@ -182,13 +182,26 @@ function validateField(id, error) {
   input.setAttribute('aria-invalid', String(Boolean(error))); input.setAttribute('aria-describedby', errorNode.id);
   return !error;
 }
+// Serviços marcados no formulário: textos vindos das etiquetas traduzidas.
+function selectedTypes() {
+  return Array.from(document.querySelectorAll('input[name="tipo"]:checked'))
+    .map(input => input.closest('label').querySelector('span').textContent.trim());
+}
+function validateTypes(error) {
+  const inputs = document.querySelectorAll('input[name="tipo"]');
+  const errorNode = $('#tipo-error'); errorNode.textContent = error;
+  inputs.forEach(input => {
+    input.setAttribute('aria-invalid', String(Boolean(error))); input.setAttribute('aria-describedby', errorNode.id);
+  });
+  return !error;
+}
 form.addEventListener('submit', event => {
   event.preventDefault();
-  const name = $('#nome').value.trim(); const digits = phone.value.replace(/\D/g, ''); const type = $('#tipo').value; const message = $('#mensagem').value.trim();
-  const checks = [validateField('nome', name ? '' : i18n.t('form.err.name')), validateField('telefone', /^\d{10,11}$/.test(digits) ? '' : i18n.t('form.err.phone')), validateField('tipo', type ? '' : i18n.t('form.err.type')), validateField('mensagem', message ? '' : i18n.t('form.err.message'))];
+  const name = $('#nome').value.trim(); const digits = phone.value.replace(/\D/g, ''); const types = selectedTypes(); const message = $('#mensagem').value.trim();
+  const checks = [validateField('nome', name ? '' : i18n.t('form.err.name')), validateField('telefone', /^\d{10,11}$/.test(digits) ? '' : i18n.t('form.err.phone')), validateTypes(types.length ? '' : i18n.t('form.err.type')), validateField('mensagem', message ? '' : i18n.t('form.err.message'))];
   if (checks.includes(false)) { form.querySelector('[aria-invalid="true"]').focus(); $('#form-status').textContent = ''; return; }
   if (!whatsappReady()) { $('#form-status').textContent = i18n.t('form.status.noNumber'); return; }
-  const text = i18n.t('wa.template', { name: name, phone: phone.value, type: type, message: message });
+  const text = i18n.t('wa.template', { name: name, phone: phone.value, type: types.join(', '), message: message });
   window.open(whatsappUrl(text), '_blank', 'noopener,noreferrer');
   $('#form-status').textContent = i18n.t('form.status.redirect');
 });
