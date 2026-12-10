@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin — Briefings | Miolix Studio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Área restrita para administrar os briefings recebidos pela Miolix Studio.">
+  <meta name="theme-color" content="#121a2a">
+  <link rel="icon" href="assets/logo/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/briefing-store.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="admin-header">
+      <a class="brand" href="index.html" aria-label="Miolix Studio, início"><img src="assets/logo/logo.webp" alt="Miolix Studio" width="150" height="50"></a>
+      <div class="admin-header-actions">
+        <span class="admin-tag">Área restrita</span>
+        <button type="button" id="logout" class="btn-back" hidden>Sair</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section id="login-view" class="admin-card">
+        <h1>Acesso administrativo</h1>
+        <p class="admin-hint">Entre com a conta de administrador criada no Supabase Auth. Sem login, nenhum briefing é exibido.</p>
+        <form id="login-form" class="admin-form">
+          <div class="field"><label for="admin-email">E-mail</label><input id="admin-email" type="email" autocomplete="username" required></div>
+          <div class="field"><label for="admin-password">Senha</label><input id="admin-password" type="password" autocomplete="current-password" required></div>
+          <button class="button" type="submit">Entrar</button>
+        </form>
+        <p id="login-status" class="admin-status" role="status" aria-live="polite"></p>
+        <button type="button" id="resend" class="mini-link">Reenviar e-mail de confirmação</button>
+      </section>
+
+      <section id="list-view" class="admin-card" hidden>
+        <div class="admin-list-head">
+          <div><h1>Briefings recebidos</h1><p id="admin-count" class="admin-hint"></p></div>
+          <button type="button" id="refresh" class="btn-back">Atualizar</button>
+        </div>
+        <p id="list-status" class="admin-status" role="status" aria-live="polite"></p>
+        <div id="rows" class="admin-rows"></div>
+      </section>
+    </main>
+
+    <footer class="admin-footer">Página restrita — não divulgue este endereço. Os dados ficam no Supabase, protegidos por RLS.</footer>
+  </div>
+</body>
+</html>

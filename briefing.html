@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Briefing — Miolix Studio</title>
+  <meta name="description" data-br="metaDesc" content="Conte o que você quer criar em poucos minutos. Responda nosso briefing guiado e receba um orçamento mais preciso.">
+  <meta name="theme-color" content="#121a2a">
+  <!-- TODO[PREENCHER]: decidir se esta página deve ter noindex. Sendo pública e útil ao cliente, manter indexável por enquanto. -->
+  <link rel="icon" href="assets/logo/logo.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/logo/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/briefing.css">
+  <script src="js/briefing-store.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/briefing.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo" data-i18n="skip">Ir para o conteúdo</a>
+  <header class="header" id="cabecalho">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Miolix Studio, início"><img src="assets/logo/logo.webp" alt="Miolix Studio" width="150" height="50"></a>
+      <button class="menu-toggle icon-button" data-i18n-aria="header.menuOpen" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <nav id="menu" aria-label="Navegação principal"><a href="index.html#servicos" data-i18n="nav.servicos">Serviços</a><a href="index.html#portfolio" data-i18n="nav.portfolio">Portfólio</a><a href="index.html#processo" data-i18n="nav.processo">Como funciona</a><a href="index.html#sobre" data-i18n="nav.sobre">Sobre</a><a href="index.html#contato" data-i18n="nav.contato">Contato</a><a class="button button-small" href="briefing.html"><span data-br="navBriefing">Briefing</span></a></nav>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="briefing-hero">
+      <div class="container">
+        <p class="eyebrow"><span class="dot"></span><span data-br="introEyebrow">BRIEFING GUIADO</span></p>
+        <h1 data-br="introTitle">Vamos descobrir o que você precisa.</h1>
+        <p class="briefing-lead" data-br="introDesc">Responda com calma, uma pergunta por vez. Se não souber, tudo bem: escolha "Não sei responder" e seguimos juntos.</p>
+        <p class="briefing-time" data-br="time">Leva cerca de 5 a 10 minutos.</p>
+        <a class="back-link" href="index.html" data-br="back">← Voltar ao início</a>
+      </div>
+    </section>
+    <section class="briefing-section">
+      <div class="container">
+        <noscript><p class="briefing-noscript" data-br="noscript">Este briefing precisa de JavaScript. Para pedir um orçamento, use o WhatsApp ou o formulário na página inicial.</p></noscript>
+        <div id="progress" class="wizard-progress" hidden>
+          <div class="progress-top"><span id="progress-label"></span><span id="progress-percent"></span></div>
+          <div class="progress-track"><span id="progress-bar"></span></div>
+        </div>
+        <div id="wizard" class="wizard" aria-live="off"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-top">
+      <a class="brand" href="index.html" aria-label="Miolix Studio, início"><img src="assets/logo/logo.webp" alt="Miolix Studio" width="180" height="60"></a>
+      <p data-i18n="footer.tagline">Ideias reais. Experiências digitais.</p>
+      <nav aria-label="Navegação do rodapé"><a href="index.html#servicos" data-i18n="nav.servicos">Serviços</a><a href="index.html#portfolio" data-i18n="nav.portfolio">Portfólio</a><a href="index.html#processo" data-i18n="nav.processo">Como funciona</a><a href="index.html#sobre" data-i18n="nav.sobre">Sobre</a><a href="briefing.html"><span data-br="navBriefing">Briefing</span></a></nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> <span data-i18n="footer.rights">Miolix Studio. Todos os direitos reservados.</span></span>
+      <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Idioma"><button type="button" data-lang="pt-BR" aria-label="PT — Português" aria-current="true">PT</button><button type="button" data-lang="en" aria-label="EN — English">EN</button><button type="button" data-lang="es" aria-label="ES — Español">ES</button></div>
+    </div>
+  </footer>
+  <a class="whatsapp-floating whatsapp-link" href="#contato" data-i18n-aria="wa.float" aria-label="Chamar a Miolix Studio no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5L3 21l1.7-4.8A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M8 7.5c-.7 0-1.2 1-1 2 .6 3 3.5 5.7 6.5 6 .9.1 2-.5 2-1.2l-2.3-1.5-1.1 1c-1.6-.7-2.7-1.8-3.4-3.4l.9-1Z"/></svg></a>
+</body>
+</html>
