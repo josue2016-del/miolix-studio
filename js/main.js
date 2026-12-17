@@ -13,7 +13,8 @@ const MEDIA = {
     // Novos projetos (convertidos de PNG para WebP via API Convertio):
     { key: 'portfolioNovo1', tipo: 'site', imagem: 'assets/portfolio/novo1.webp', link: 'https://miolixstudio.netlify.app/' },
     { key: 'portfolioNovo2', tipo: 'site', imagem: 'assets/portfolio/novo2.webp', link: 'https://josue2016-del.github.io/lampago-landing/#topo' },
-    { key: 'advocacia', tipo: 'site', imagem: 'assets/portfolio/advocacia.webp', link: 'https://josue2016-del.github.io/fas-advocacia/' }
+    { key: 'advocacia', tipo: 'site', imagem: 'assets/portfolio/advocacia.webp', link: 'https://josue2016-del.github.io/fas-advocacia/' },
+    { key: 'saborBrasil', tipo: 'site', imagem: 'assets/portfolio/sabor-brasil.webp', link: 'https://josue2016-del.github.io/sabor-brasil-modelo/#top' }
   ]
 };
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
